@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S3RV1C3 · Software for the trades, built by a contractor</title>
+<meta name="description" content="Custom software for HVAC and trade businesses: dispatch systems, field apps, quoting tools, AI front desks and training. Hosted on our own servers. No per-seat SaaS fees. Built by Mechanical Temp LLC.">
+<meta property="og:title" content="S3RV1C3 · Software for the trades, built by a contractor">
+<meta property="og:description" content="Custom tools for trade businesses, hosted on our own servers. Your data stays yours.">
+<meta property="og:url" content="https://mechanicaltempai.com/">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0f14'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%23ffb547'%3ES3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121820; --line:#232c38; --text:#e7ecf2; --muted:#93a1b3;
+    --amber:#ffb547; --cyan:#4fd1e8; --ok:#5ee29b;
+    --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  /* top bar */
+  header{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:var(--mono);font-weight:700;font-size:20px;letter-spacing:.08em;text-decoration:none}
+  .logo span{color:var(--amber)}
+  nav a{font-size:14px;color:var(--muted);text-decoration:none;margin-left:22px}
+  nav a:hover{color:var(--text)}
+  nav a.cta{color:var(--bg);background:var(--amber);padding:8px 14px;border-radius:8px;font-weight:600}
+  @media(max-width:720px){nav a:not(.cta){display:none}}
+
+  /* hero */
+  .hero{padding:96px 0 72px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+      linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,
+      linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;
+    opacity:.35;mask-image:radial-gradient(ellipse at 30% 20%,#000 0%,transparent 70%)}
+  .hero .wrap{position:relative}
+  .tag{font-family:var(--mono);font-size:13px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase}
+  h1{font-size:clamp(36px,6vw,64px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:18px 0 22px;max-width:14ch}
+  h1 em{font-style:normal;color:var(--amber)}
+  .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:60ch}
+  .hero-actions{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 22px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px}
+  .btn.primary{background:var(--amber);color:var(--bg)}
+  .btn.ghost{border:1px solid var(--line);color:var(--text)}
+  .btn:hover{filter:brightness(1.08)}
+  .proof{margin-top:44px;display:flex;gap:28px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .proof b{color:var(--ok);font-weight:500}
+
+  section{padding:80px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.015em;margin:10px 0 14px}
+  .sub{color:var(--muted);max-width:62ch;margin-bottom:40px}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .card .ic{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.1em}
+  .card h3{font-size:19px;margin:10px 0 8px}
+  .card p{color:var(--muted);font-size:15px}
+
+  /* hosting */
+  .split{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  @media(max-width:860px){.split{grid-template-columns:1fr}}
+  .checks{list-style:none}
+  .checks li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}
+  .checks li:last-child{border-bottom:0}
+  .checks .k{font-family:var(--mono);color:var(--ok);flex:none}
+  .checks strong{display:block}
+  .checks span{color:var(--muted);font-size:15px}
+  .term{background:#070a0e;border:1px solid var(--line);border-radius:14px;padding:22px;font-family:var(--mono);font-size:13.5px;line-height:1.9;color:var(--muted);overflow-x:auto}
+  .term .p{color:var(--cyan)} .term .g{color:var(--ok)} .term .a{color:var(--amber)}
+
+  /* compare */
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+  th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  td:first-child{color:var(--muted)}
+  td.us{color:var(--text)}
+  .tbl{overflow-x:auto}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;counter-reset:s}
+  .step{border-left:2px solid var(--amber);padding:4px 0 4px 20px}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);color:var(--amber);font-size:14px}
+  .step h3{font-size:18px;margin:6px 0}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* who */
+  .who{display:flex;flex-wrap:wrap;gap:10px}
+  .who span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--muted)}
+
+  /* contact */
+  .contact{background:linear-gradient(135deg,#1a1408,#0f141b 60%);border:1px solid #3a2c12;border-radius:18px;padding:48px;text-align:center}
+  .contact h2{margin-top:0}
+  .contact p{color:var(--muted);max-width:56ch;margin:0 auto 28px}
+  .contact .btn{margin:6px}
+  .note{font-size:13px;color:var(--muted);margin-top:18px}
+
+  footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:13px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer .logo{font-size:15px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">S3RV<span>1</span>C<span>3</span></a>
+    <nav>
+      <a href="#build">What we build</a>
+      <a href="#hosting">Hosting</a>
+      <a href="#how">How it works</a>
+      <a class="cta" href="#contact">Get a quote</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="tag">// by Mechanical Temp LLC · Southfield, MI</div>
+    <h1>Software for the trades, <em>built by a contractor.</em></h1>
+    <p class="lead">Custom tools for HVAC and trade businesses, built by a contractor who runs his own company on them every day. We host them on our own servers, so you aren't renting another app by the user, by the month, forever.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#contact">Call for a quote</a>
+      <a class="btn ghost" href="#build">See what we build</a>
+    </div>
+    <div class="proof">
+      <div><b>●</b> 20+ years in the field</div>
+      <div><b>●</b> Running live at our own shop</div>
+      <div><b>●</b> No per-seat fees</div>
+    </div>
+  </div>
+</div>
+
+<section id="build">
+  <div class="wrap">
+    <div class="tag">What we build</div>
+    <h2>Tools that fit how your shop actually works</h2>
+    <p class="sub">Off-the-shelf software makes you change your process to fit it. We build around yours, starting from the tools we already use to run a working mechanical contractor.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">01 / OFFICE</div><h3>Dispatch &amp; office system</h3><p>Jobs, scheduling, quotes, invoices, payments and collections in one place, set up around your customers and your workflow.</p></div>
+      <div class="card"><div class="ic">02 / FIELD</div><h3>Tech phone apps</h3><p>Clock in on site, notes, photos, parts and job status from the truck, feeding straight back to the office.</p></div>
+      <div class="card"><div class="ic">03 / ESTIMATING</div><h3>Quoting &amp; fabrication tools</h3><p>System sizing, duct and fitting layouts, and fast, consistent pricing your guys can run in the field.</p></div>
+      <div class="card"><div class="ic">04 / FRONT DESK</div><h3>AI front desk</h3><p>An assistant that answers customers, takes service requests and routes them to you for approval, around the clock.</p></div>
+      <div class="card"><div class="ic">05 / TRAINING</div><h3>Training courses</h3><p>Interactive courses for your techs, written from real field experience and readable on a phone.</p></div>
+      <div class="card"><div class="ic">06 / CUSTOM</div><h3>Whatever you're stuck on</h3><p>Spreadsheets you've outgrown, a paper process, a subscription you hate paying for. If it slows you down, we can probably build it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="hosting">
+  <div class="wrap split">
+    <div>
+      <div class="tag">Hosting</div>
+      <h2>Your data stays yours</h2>
+      <p class="sub" style="margin-bottom:24px">Your tools run on servers we own and manage, not on a SaaS company that can raise prices, change the rules or shut down.</p>
+      <ul class="checks">
+        <li><span class="k">[✓]</span><div><strong>No monthly fees per user</strong><span>Add techs without your bill climbing.</span></div></li>
+        <li><span class="k">[✓]</span><div><strong>Nightly backups</strong><span>Automatic backups every night, kept for weeks.</span></div></li>
+        <li><span class="k">[✓]</span><div><strong>Private access</strong><span>Admin tools stay off the open internet. Only your people get in.</span></div></li>
+        <li><span class="k">[✓]</span><div><strong>Battery-backed power</strong><span>UPS protection with alerts the moment power drops.</span></div></li>
+        <li><span class="k">[✓]</span><div><strong>Yours to take</strong><span>Want it on your own hardware someday? Your data and tools go with you.</span></div></li>
+      </ul>
+    </div>
+    <div class="term" aria-hidden="true">
+<span class="p">$</span> status --all<br>
+<span class="g">●</span> office-system &nbsp;&nbsp;&nbsp;&nbsp;running &nbsp;<span class="a">uptime 41d</span><br>
+<span class="g">●</span> field-app &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;running<br>
+<span class="g">●</span> front-desk-ai &nbsp;&nbsp;&nbsp;&nbsp;running<br>
+<span class="g">●</span> ups &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on line &nbsp;<span class="a">battery 100%</span><br>
+<br>
+<span class="p">$</span> backups --last<br>
+<span class="g">✓</span> 05:00 &nbsp;office-system &nbsp;&nbsp;ok<br>
+<span class="g">✓</span> 05:15 &nbsp;field-app &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ok<br>
+<span class="g">✓</span> 05:30 &nbsp;records &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ok<br>
+<br>
+<span class="p">$</span> monthly-per-seat-fee<br>
+<span class="a">0</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="tag">The difference</div>
+    <h2>Rented software vs. built for you</h2>
+    <div class="tbl">
+    <table>
+      <thead><tr><th></th><th>Typical field-service SaaS</th><th>S3RV1C3</th></tr></thead>
+      <tbody>
+        <tr><td>Cost</td><td>Per user, every month, with yearly increases</td><td class="us">Build price plus flat hosting and support</td></tr>
+        <tr><td>Fit</td><td>You change your process to match the app</td><td class="us">Built around how your shop already works</td></tr>
+        <tr><td>Your data</td><td>On their servers, under their terms</td><td class="us">Yours. Backed up nightly, exportable anytime</td></tr>
+        <tr><td>Changes</td><td>Feature request, then wait</td><td class="us">Talk to the person who built it</td></tr>
+        <tr><td>Who built it</td><td>Software company</td><td class="us">An HVAC contractor who uses it daily</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="tag">How it works</div>
+    <h2>Three steps</h2>
+    <p class="sub">No sales team, no six-month rollout.</p>
+    <div class="steps">
+      <div class="step"><h3>Call</h3><p>Tell us what's slowing your shop down. We'll ask how you work today and what you'd change.</p></div>
+      <div class="step"><h3>Working tool</h3><p>You get something real to use in weeks, not a demo. We adjust it with you until it fits.</p></div>
+      <div class="step"><h3>Hosting &amp; support</h3><p>We keep it running, backed up and updated. When you need a change, you call us.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="tag">Who it's for</div>
+    <h2>Small and mid-size trade shops</h2>
+    <p class="sub">Especially the ones who've tried the big platforms and found them too expensive, too rigid or too much.</p>
+    <div class="who">
+      <span>HVAC</span><span>Refrigeration</span><span>Plumbing</span><span>Electrical</span><span>Mechanical contractors</span><span>Controls &amp; BAS</span><span>Sheet metal</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div class="tag">Get a quote</div>
+      <h2>Every shop is different, and so is every build.</h2>
+      <p>Pricing depends on what you need. Reach out, tell us about your shop, and we'll give you a straight quote.</p>
+      <a class="btn primary" href="mailto:office@mechanicaltemp.com?subject=S3RV1C3%20quote%20request">Email for a quote</a>
+      <a class="btn ghost" href="https://mechanicaltemp.com">Mechanical Temp LLC</a>
+      <div class="note">We take on a limited number of shops so every client gets real support.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span class="logo">S3RV<span style="color:var(--amber)">1</span>C<span style="color:var(--amber)">3</span></span> &nbsp;·&nbsp; a Mechanical Temp LLC service</div>
+    <div>23093 Telegraph Rd, Southfield, MI 48033 &nbsp;·&nbsp; MI Mechanical License #7117025</div>
+    <div>© <span id="y">2026</span> Mechanical Temp LLC</div>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
